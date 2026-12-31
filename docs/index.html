@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0b0e12">
+    <meta name="description" content="Navegue por mods e jogos enviados pela comunidade.">
+    <title>Mod Commons — Mod Browser</title>
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <div class="grain" aria-hidden="true"></div>
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="Mod Commons, início">
+        <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
+        <span>mod<span class="brand-light">commons</span></span>
+      </a>
+      <nav class="main-nav" aria-label="Navegação principal">
+        <a class="nav-link is-active" href="#catalogo">Mod Browser</a>
+        <a class="nav-link" href="#como-funciona">Como contribuir</a>
+      </nav>
+      <div class="account-area">
+        <a class="button button-lime button-small" href="https://github.com/matteohalfonabrahao-beep/mod-commons/issues/new?template=submit-mod.yml">Enviar mod <span aria-hidden="true">↗</span></a>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="heroTitle">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="live-dot"></span> MOD BROWSER / FEITO PELA COMUNIDADE</p>
+          <h1 id="heroTitle">Mods novos.<br><em>Novos jeitos de jogar.</em></h1>
+          <p class="hero-description">Encontre mods e jogos, veja com quais versões eles funcionam e baixe as criações compartilhadas pela comunidade.</p>
+          <div class="hero-actions">
+            <a class="button button-lime" href="#catalogo">Explorar catálogo <span aria-hidden="true">↓</span></a>
+            <a class="button button-outline" href="https://github.com/matteohalfonabrahao-beep/mod-commons/issues/new?template=submit-mod.yml">Sugerir um mod <span aria-hidden="true">↗</span></a>
+          </div>
+          <div class="hero-note"><span class="note-symbol" aria-hidden="true">✳</span><span>Contribuições passam por revisão antes de entrar no catálogo.</span></div>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="orbit orbit-three"></div>
+          <div class="hero-disc"><div class="disc-core"><span class="disc-cross">+</span><span class="disc-label">MOD<br>COMMONS</span></div></div>
+          <div class="art-chip chip-mod"><span class="chip-icon">M</span><span>MODS<br><small>feito por você</small></span></div>
+          <div class="art-chip chip-game"><span class="chip-icon chip-icon-game">G</span><span>JOGOS<br><small>novas ideias</small></span></div>
+          <div class="art-star star-one">✳</div><div class="art-star star-two">✦</div>
+          <div class="art-label">PLAY / CREATE / SHARE</div>
+        </div>
+      </section>
+
+      <section class="catalog-section" id="catalogo" aria-labelledby="catalogTitle">
+        <div class="section-heading">
+          <div><p class="eyebrow">BIBLIOTECA DA COMUNIDADE</p><h2 id="catalogTitle">Encontre seu próximo <em>mod.</em></h2></div>
+          <p class="catalog-counter"><span id="catalogCount">0</span> <span id="catalogCountLabel">itens no catálogo</span></p>
+        </div>
+        <div class="catalog-toolbar">
+          <label class="search-box" for="searchInput"><span class="search-icon" aria-hidden="true">⌕</span><input id="searchInput" type="search" placeholder="Buscar mods, jogos, criadores..." autocomplete="off"><span class="search-shortcut" aria-hidden="true">BUSCA</span></label>
+          <div class="filter-group" role="group" aria-label="Filtrar catálogo">
+            <button class="filter-button is-selected" type="button" data-filter="all">Tudo</button>
+            <button class="filter-button" type="button" data-filter="mod">Mods</button>
+            <button class="filter-button" type="button" data-filter="game">Jogos</button>
+          </div>
+          <label class="sort-label" for="topicFilter">Tópico</label>
+          <select class="sort-select" id="topicFilter" aria-label="Filtrar por tópico"><option value="all">Todos</option></select>
+          <label class="sort-label" for="gameFilter">Jogo</label>
+          <select class="sort-select" id="gameFilter" aria-label="Filtrar por jogo"><option value="all">Todos</option></select>
+          <label class="sort-label" for="sortSelect">Ordenar</label>
+          <select class="sort-select" id="sortSelect" aria-label="Ordenar itens"><option value="newest">Mais recentes</option><option value="popular">Mais baixados</option></select>
+        </div>
+        <p class="catalog-status" id="catalogStatus" role="status">Carregando catálogo…</p>
+        <div class="catalog-grid" id="catalogGrid" aria-live="polite"></div>
+        <div class="empty-state" id="emptyState" hidden>
+          <div class="empty-icon" aria-hidden="true">⌁</div>
+          <p class="empty-title">Ainda não há itens no catálogo.</p>
+          <p class="empty-copy">Sugira o primeiro mod ou jogo. A equipe revisa a contribuição e publica no catálogo.</p>
+          <a class="button button-lime" href="https://github.com/matteohalfonabrahao-beep/mod-commons/issues/new?template=submit-mod.yml">Enviar sugestão <span aria-hidden="true">↗</span></a>
+        </div>
+      </section>
+
+      <section class="how-section" id="como-funciona">
+        <div class="how-intro"><p class="eyebrow">COMO CONTRIBUIR</p><h2>Encontre.<br><em>Compartilhe.</em></h2></div>
+        <div class="how-steps">
+          <article class="how-step"><span class="step-number">01</span><h3>Explore</h3><p>Busque por nome, jogo ou tópico e use os filtros para encontrar algo compatível.</p></article>
+          <article class="how-step"><span class="step-number">02</span><h3>Confira</h3><p>Leia a descrição e a versão do jogo antes de baixar o arquivo.</p></article>
+          <article class="how-step"><span class="step-number">03</span><h3>Sugira</h3><p>Envie os detalhes e um link do arquivo pelo formulário do GitHub. As sugestões são revisadas antes da publicação.</p></article>
+        </div>
+      </section>
+
+      <section class="community-banner">
+        <div class="banner-mark" aria-hidden="true">✳</div>
+        <div><p class="eyebrow">A COMUNIDADE CRESCE COM VOCÊ</p><h2>Tem um mod pra mostrar?</h2><p>Envie os detalhes e o link para download para análise.</p></div>
+        <a class="button button-lime" href="https://github.com/matteohalfonabrahao-beep/mod-commons/issues/new?template=submit-mod.yml">Enviar mod <span aria-hidden="true">↗</span></a>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <a class="brand brand-footer" href="./" aria-label="Mod Commons, início"><span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span><span></span></span><span>mod<span class="brand-light">commons</span></span></a>
+      <p>Feito para quem joga e cria.</p><a class="footer-meta" href="https://github.com/matteohalfonabrahao-beep/mod-commons">CÓDIGO NO GITHUB ↗</a>
+    </footer>
+    <script src="./app.js" defer></script>
+  </body>
+</html>
+
