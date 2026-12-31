@@ -6,8 +6,9 @@ Um MVP para descobrir e compartilhar mods e jogos. O catálogo e os downloads s�
 
 - Cadastro e login com e-mail e senha.
 - Login com Google, Discord e GitHub quando as credenciais de cada provedor estiverem configuradas.
-- Catálogo com busca, filtros, ordenação e download.
+- Interface de Mod Browser com busca, filtros por tipo, tópico e jogo, ordenação por recentes ou populares, e download.
 - Envio autenticado de arquivos de até 150 MB nos formatos ZIP, 7Z, RAR, MCPACK, MCADDON, PAK, PCK, MOD e JAR.
+- Cada envio pode informar o jogo e a versão compatíveis.
 - Dados gravados localmente na pasta `data/`.
 
 ## Rodar localmente
