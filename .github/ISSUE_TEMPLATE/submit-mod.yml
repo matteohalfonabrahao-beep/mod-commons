@@ -1,0 +1,71 @@
+name: Sugerir um mod ou jogo
+description: Envie os detalhes de um item para revisão e inclusão no catálogo.
+title: "[Sugestão] "
+body:
+  - type: input
+    id: title
+    attributes:
+      label: Nome do mod ou jogo
+      placeholder: Nome que aparecerá no catálogo
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Tipo
+      options:
+        - Mod
+        - Jogo
+    validations:
+      required: true
+  - type: input
+    id: topic
+    attributes:
+      label: Tópico
+      placeholder: Aventura, mapa, interface...
+    validations:
+      required: true
+  - type: input
+    id: game
+    attributes:
+      label: Jogo compatível
+      placeholder: Nome do jogo, se for um mod
+    validations:
+      required: false
+  - type: input
+    id: game-version
+    attributes:
+      label: Versão do jogo
+      placeholder: Ex.: 1.2 ou v50+
+    validations:
+      required: false
+  - type: input
+    id: version
+    attributes:
+      label: Versão do mod ou jogo
+      placeholder: Ex.: 1.0.0
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: Descrição
+      placeholder: O que este item adiciona?
+    validations:
+      required: true
+  - type: input
+    id: download-url
+    attributes:
+      label: Link do download
+      description: Use um link público para o arquivo ou para a página oficial do projeto.
+      placeholder: https://...
+    validations:
+      required: true
+  - type: checkboxes
+    id: rights
+    attributes:
+      label: Direitos de compartilhamento
+      options:
+        - label: Tenho autorização para compartilhar este item e seu link de download.
+          required: true
+
