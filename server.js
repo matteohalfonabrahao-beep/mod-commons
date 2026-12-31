@@ -205,6 +205,8 @@ function safeRecord(record) {
     kind: record.kind,
     category: record.category,
     version: record.version,
+    gameTitle: record.gameTitle || "",
+    gameVersion: record.gameVersion || "",
     description: record.description,
     fileName: record.fileName,
     fileSize: record.fileSize,
@@ -412,6 +414,8 @@ async function handleUpload(req, res) {
   const kind = String(metadata.kind || "");
   const category = String(metadata.category || "").trim().slice(0, 48);
   const version = String(metadata.version || "").trim().slice(0, 24);
+  const gameTitle = String(metadata.gameTitle || "").trim().slice(0, 80);
+  const gameVersion = String(metadata.gameVersion || "").trim().slice(0, 32);
   const description = String(metadata.description || "").trim().slice(0, 800);
   const fileName = safeFileName(metadata.fileName);
   const extension = path.extname(fileName).toLowerCase();
@@ -442,6 +446,8 @@ async function handleUpload(req, res) {
       kind,
       category,
       version,
+      gameTitle,
+      gameVersion,
       description,
       fileName,
       fileSize: saved.size,
