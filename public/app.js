@@ -2,6 +2,8 @@ const state = {
   account: null,
   uploads: [],
   filter: "all",
+  topic: "all",
+  game: "all",
   search: "",
   sort: "newest",
   authMode: "login",
@@ -15,6 +17,8 @@ const elements = {
   catalogCount: document.querySelector("#catalogCount"),
   catalogCountLabel: document.querySelector("#catalogCountLabel"),
   searchInput: document.querySelector("#searchInput"),
+  topicFilter: document.querySelector("#topicFilter"),
+  gameFilter: document.querySelector("#gameFilter"),
   sortSelect: document.querySelector("#sortSelect"),
   authModal: document.querySelector("#authModal"),
   authCard: document.querySelector(".auth-card"),
@@ -187,6 +191,15 @@ function makeCard(upload) {
   category.textContent = escapeText(upload.category);
   titleRow.append(title, category);
 
+  let compatibility = null;
+  if (upload.gameTitle) {
+    compatibility = document.createElement("p");
+    compatibility.className = "card-compatibility";
+    compatibility.textContent = upload.gameVersion
+      ? `${upload.gameTitle} · ${upload.gameVersion}`
+      : upload.gameTitle;
+  }
+
   const description = document.createElement("p");
   description.className = "card-description";
   description.textContent = escapeText(upload.description);
@@ -214,7 +227,9 @@ function makeCard(upload) {
   const arrow = document.createElement("span");
   arrow.textContent = "Baixar ↗";
   download.append(fileLabel, arrow);
-  body.append(titleRow, description, footer, download);
+  body.append(titleRow);
+  if (compatibility) body.append(compatibility);
+  body.append(description, footer, download);
   article.append(art, body);
   return article;
 }
@@ -223,13 +238,33 @@ function visibleUploads() {
   const needle = state.search.trim().toLowerCase();
   const filtered = state.uploads.filter((upload) => {
     if (state.filter !== "all" && upload.kind !== state.filter) return false;
+    if (state.topic !== "all" && String(upload.category || "").toLowerCase() !== state.topic.toLowerCase()) return false;
+    if (state.game !== "all" && String(upload.gameTitle || "").toLowerCase() !== state.game.toLowerCase()) return false;
     if (!needle) return true;
-    return [upload.title, upload.category, upload.description, upload.uploader, upload.fileName]
+    return [upload.title, upload.category, upload.gameTitle, upload.gameVersion, upload.description, upload.uploader, upload.fileName]
       .some((value) => String(value || "").toLowerCase().includes(needle));
   });
   if (state.sort === "popular") filtered.sort((a, b) => (b.downloads || 0) - (a.downloads || 0));
   else filtered.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
   return filtered;
+}
+
+function renderFacetOptions(select, values, currentValue, label) {
+  const options = [new Option(label, "all"), ...values.map((value) => new Option(value, value))];
+  select.replaceChildren(...options);
+  const exists = values.some((value) => value.toLowerCase() === currentValue.toLowerCase());
+  select.value = exists ? values.find((value) => value.toLowerCase() === currentValue.toLowerCase()) : "all";
+  return select.value;
+}
+
+function renderFacets() {
+  const unique = (field) => [...new Map(state.uploads
+    .map((item) => String(item[field] || "").trim())
+    .filter(Boolean)
+    .map((value) => [value.toLowerCase(), value])).values()]
+    .sort((a, b) => a.localeCompare(b, "pt-BR"));
+  state.topic = renderFacetOptions(elements.topicFilter, unique("category"), state.topic, "Todos");
+  state.game = renderFacetOptions(elements.gameFilter, unique("gameTitle"), state.game, "Todos");
 }
 
 function renderCatalog() {
@@ -254,6 +289,7 @@ async function loadCatalog() {
   try {
     const payload = await api("/api/catalog");
     state.uploads = payload.uploads || [];
+    renderFacets();
     renderCatalog();
   } catch (error) {
     showToast(error.message);
@@ -403,6 +439,8 @@ async function submitUpload(event) {
     kind: document.querySelector("#uploadKind").value,
     category: document.querySelector("#uploadCategory").value.trim(),
     version: document.querySelector("#uploadVersion").value.trim(),
+    gameTitle: document.querySelector("#uploadGameTitle").value.trim(),
+    gameVersion: document.querySelector("#uploadGameVersion").value.trim(),
     description: document.querySelector("#uploadDescription").value.trim(),
     fileName: file.name,
     rightsConfirmed: document.querySelector("#rightsConfirmed").checked
@@ -452,6 +490,8 @@ document.querySelector("#bannerUploadButton").addEventListener("click", openUplo
 elements.authForm.addEventListener("submit", submitAuth);
 elements.uploadForm.addEventListener("submit", submitUpload);
 elements.searchInput.addEventListener("input", () => { state.search = elements.searchInput.value; renderCatalog(); });
+elements.topicFilter.addEventListener("change", () => { state.topic = elements.topicFilter.value; renderCatalog(); });
+elements.gameFilter.addEventListener("change", () => { state.game = elements.gameFilter.value; renderCatalog(); });
 elements.sortSelect.addEventListener("change", () => { state.sort = elements.sortSelect.value; renderCatalog(); });
 document.querySelectorAll("[data-filter]").forEach((button) => {
   button.addEventListener("click", () => {
