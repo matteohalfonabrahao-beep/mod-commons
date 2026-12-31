@@ -98,4 +98,5 @@ h2 { margin-bottom: 0; font-size: clamp(29px, 3.5vw, 42px); line-height: 1.2; le
   .modal-backdrop { align-items: flex-start; padding: 10px; }.modal-card { max-height: calc(100vh - 20px); margin: auto; padding: 25px 19px; }.modal-card h2 { font-size: 28px; }.form-row { grid-template-columns: 1fr 1fr; gap: 8px; }.file-drop-help { max-width: 280px; line-height: 1.5; }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; } }
+.card-compatibility { margin: 6px 0 -5px; color: var(--mint); font: 8px var(--mono); letter-spacing: .1px; }
 
