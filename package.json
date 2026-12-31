@@ -1,0 +1,17 @@
+{
+  "name": "mod-commons",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Catalogo comunitario de mods e jogos com upload e login federado.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=20.6"
+  },
+  "dependencies": {
+    "google-auth-library": "^11.4.1"
+  }
+}
+
