@@ -1,0 +1,10 @@
+node_modules/
+.env
+data/accounts.json
+data/accounts.json.tmp-*
+data/files/*
+data/records/*
+!data/files/.gitkeep
+!data/records/.gitkeep
+npm-debug.log*
+
