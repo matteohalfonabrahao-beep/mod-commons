@@ -1,19 +1,45 @@
 # Mod Commons
 
-Um MVP para descobrir e compartilhar mods e jogos. O catálogo e os downloads são públicos; o envio exige uma conta.
+Mod Browser comunitário para buscar mods e jogos por tipo, tópico, jogo compatível e popularidade.
 
-## O que já funciona
+## Site no GitHub Pages
 
-- Cadastro e login com e-mail e senha.
-- Login com Google, Discord e GitHub quando as credenciais de cada provedor estiverem configuradas.
-- Interface de Mod Browser com busca, filtros por tipo, tópico e jogo, ordenação por recentes ou populares, e download.
-- Envio autenticado de arquivos de até 150 MB nos formatos ZIP, 7Z, RAR, MCPACK, MCADDON, PAK, PCK, MOD e JAR.
-- Cada envio pode informar o jogo e a versão compatíveis.
-- Dados gravados localmente na pasta `data/`.
+O site está na pasta `docs/`. No repositório, abra **Settings → Pages**, escolha **Deploy from a branch**, selecione `main` e a pasta `/docs`, e salve. O endereço será:
 
-## Rodar localmente
+`https://matteohalfonabrahao-beep.github.io/mod-commons/`
 
-Requer Node.js 20.6 ou mais recente.
+O Pages publica arquivos estáticos. Busca, filtros, ordenação e downloads do catálogo funcionam no navegador. Para publicar um item, adicione os dados em `docs/mods.json` e coloque o arquivo em `docs/downloads/` ou informe um link HTTPS público.
+
+Exemplo de item em `docs/mods.json`:
+
+```json
+{
+  "mods": [
+    {
+      "id": "mod-exemplo",
+      "title": "Nome do mod",
+      "kind": "mod",
+      "category": "Aventura",
+      "version": "1.0.0",
+      "gameTitle": "Nome do jogo",
+      "gameVersion": "1.2+",
+      "description": "Descrição curta do mod.",
+      "uploader": "criador",
+      "downloadUrl": "./downloads/mod-exemplo.zip",
+      "fileName": "mod-exemplo.zip",
+      "fileSize": 12345,
+      "downloads": 0,
+      "createdAt": "2026-12-31"
+    }
+  ]
+}
+```
+
+O botão **Enviar mod** abre um formulário de sugestão do GitHub. A equipe revisa o link e depois adiciona o item ao catálogo. Como o Pages não executa um servidor, o site não oferece cadastro próprio nem upload direto de arquivos; esses recursos precisam do servidor Node abaixo.
+
+## Servidor com login e upload direto
+
+O modo Node continua disponível para quem quiser autenticação e envio direto ao servidor. Requer Node.js 20.6 ou mais recente:
 
 ```powershell
 Copy-Item .env.example .env
@@ -21,20 +47,9 @@ npm install
 node --env-file=.env server.js
 ```
 
-Abra `http://localhost:3000`. O cadastro por e-mail e senha funciona sem configurar provedores externos. Para login social, preencha as variáveis correspondentes no `.env` e cadastre a URL local como origem ou callback no painel do provedor.
+Abra `http://localhost:3000`. O login por e-mail e senha funciona sem configurar provedores externos. Google, Discord e GitHub precisam de credenciais OAuth no `.env`. Os arquivos e contas desse modo ficam na pasta `data/`.
 
-## Configurar login social
+## Antes de hospedar uploads públicos
 
-- **Google:** crie um OAuth Client ID para uma aplicação Web, adicione `http://localhost:3000` como origem autorizada e coloque o Client ID em `GOOGLE_CLIENT_ID`.
-- **Discord:** crie uma aplicação OAuth2 e registre `http://localhost:3000/auth/discord/callback` como redirect URI. Preencha `DISCORD_CLIENT_ID` e `DISCORD_CLIENT_SECRET`.
-- **GitHub:** crie um OAuth App e registre `http://localhost:3000/auth/github/callback` como callback URL. Preencha `GITHUB_CLIENT_ID` e `GITHUB_CLIENT_SECRET`.
-- Em hospedagem, defina `SITE_URL` com a origem HTTPS do site e atualize os callbacks cadastrados nos provedores. As variáveis de segredo ficam no ambiente do host, nunca no repositório.
-
-O ID token do Google é validado no servidor com a biblioteca oficial `google-auth-library`; Discord e GitHub usam o fluxo OAuth com `state` temporário vinculado a cookie.
-
-## Armazenamento e lançamento público
-
-Este MVP usa arquivos JSON e armazenamento local. Para que vários visitantes compartilhem arquivos, hospede-o em um único servidor com volume persistente montado na pasta `data/`. As sessões ficam na memória do processo, então reiniciar o servidor encerra as sessões atuais.
-
-Antes de abrir o envio ao público, adicione moderação, verificação antivírus, limites por conta/IP, recuperação e verificação de e-mail, proteção contra abuso e armazenamento de objetos. O site avisa que os arquivos não são verificados automaticamente e pede confirmação de autorização antes do envio. Baixe arquivos somente de fontes em que confia.
+O servidor Node é um MVP: os arquivos enviados não são verificados automaticamente, as sessões ficam na memória e não há moderação nem limites de envio por conta/IP. Hospede-o com armazenamento persistente e adicione controles de segurança antes de aceitar uploads de visitantes.
 
