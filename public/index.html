@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0b0e12">
+    <meta name="description" content="Descubra e compartilhe mods e jogos independentes com a comunidade.">
+    <title>Mod Commons — mods e jogos da comunidade</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <div class="grain" aria-hidden="true"></div>
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="Mod Commons, início">
+        <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
+        <span>mod<span class="brand-light">commons</span></span>
+      </a>
+      <nav class="main-nav" aria-label="Navegação principal">
+        <a class="nav-link is-active" href="#catalogo">Explorar</a>
+        <a class="nav-link" href="#como-funciona">Como funciona</a>
+      </nav>
+      <div class="account-area" id="accountArea">
+        <button class="button button-quiet" id="loginButton" type="button">Entrar</button>
+        <button class="button button-lime button-small" id="registerButton" type="button">Criar conta <span aria-hidden="true">↗</span></button>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="heroTitle">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="live-dot"></span> FEITO PELA COMUNIDADE</p>
+          <h1 id="heroTitle">Seu próximo<br><em>jeito de jogar.</em></h1>
+          <p class="hero-description">Mods, mapas e jogos feitos por quem joga. Encontre algo novo ou compartilhe sua criação com a comunidade.</p>
+          <div class="hero-actions">
+            <a class="button button-lime" href="#catalogo">Explorar arquivos <span aria-hidden="true">↓</span></a>
+            <button class="button button-outline" id="heroUploadButton" type="button">Enviar criação <span aria-hidden="true">↗</span></button>
+          </div>
+          <div class="hero-note"><span class="note-symbol" aria-hidden="true">✳</span><span>Uma comunidade aberta para criações independentes.</span></div>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="orbit orbit-one"></div>
+          <div class="orbit orbit-two"></div>
+          <div class="orbit orbit-three"></div>
+          <div class="hero-disc">
+            <div class="disc-core"><span class="disc-cross">+</span><span class="disc-label">MOD<br>COMMONS</span></div>
+          </div>
+          <div class="art-chip chip-mod"><span class="chip-icon">M</span><span>MODS<br><small>feito por você</small></span></div>
+          <div class="art-chip chip-game"><span class="chip-icon chip-icon-game">G</span><span>JOGOS<br><small>novas ideias</small></span></div>
+          <div class="art-star star-one">✳</div>
+          <div class="art-star star-two">✦</div>
+          <div class="art-label">PLAY / CREATE / SHARE</div>
+        </div>
+      </section>
+
+      <section class="catalog-section" id="catalogo" aria-labelledby="catalogTitle">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">BIBLIOTECA DA COMUNIDADE</p>
+            <h2 id="catalogTitle">Descubra algo <em>novo.</em></h2>
+          </div>
+          <p class="catalog-counter"><span id="catalogCount">0</span> <span id="catalogCountLabel">arquivos compartilhados</span></p>
+        </div>
+
+        <div class="catalog-toolbar">
+          <label class="search-box" for="searchInput">
+            <span class="search-icon" aria-hidden="true">⌕</span>
+            <input id="searchInput" type="search" placeholder="Buscar mods, jogos, criadores..." autocomplete="off">
+            <span class="search-shortcut" aria-hidden="true">BUSCA</span>
+          </label>
+          <div class="filter-group" role="group" aria-label="Filtrar catálogo">
+            <button class="filter-button is-selected" type="button" data-filter="all">Tudo</button>
+            <button class="filter-button" type="button" data-filter="mod">Mods</button>
+            <button class="filter-button" type="button" data-filter="game">Jogos</button>
+          </div>
+          <label class="sort-label" for="sortSelect">Ordenar</label>
+          <select class="sort-select" id="sortSelect" aria-label="Ordenar arquivos">
+            <option value="newest">Recentes</option>
+            <option value="popular">Populares</option>
+          </select>
+        </div>
+
+        <div class="catalog-grid" id="catalogGrid" aria-live="polite"></div>
+        <div class="empty-state" id="emptyState">
+          <div class="empty-icon" aria-hidden="true">⌁</div>
+          <p class="empty-title">A biblioteca começa com você.</p>
+          <p class="empty-copy">Ainda não há arquivos por aqui. Entre na sua conta e compartilhe a primeira criação.</p>
+          <button class="button button-lime" id="emptyUploadButton" type="button">Enviar um arquivo <span aria-hidden="true">↗</span></button>
+        </div>
+      </section>
+
+      <section class="how-section" id="como-funciona">
+        <div class="how-intro">
+          <p class="eyebrow">SIMPLES ASSIM</p>
+          <h2>Jogue. Faça.<br><em>Compartilhe.</em></h2>
+        </div>
+        <div class="how-steps">
+          <article class="how-step"><span class="step-number">01</span><h3>Encontre</h3><p>Explore criações enviadas por outros jogadores e encontre seu próximo download.</p></article>
+          <article class="how-step"><span class="step-number">02</span><h3>Crie sua conta</h3><p>Entre com e-mail, Google, Discord ou GitHub para publicar seus arquivos.</p></article>
+          <article class="how-step"><span class="step-number">03</span><h3>Compartilhe</h3><p>Adicione os detalhes, envie o pacote e deixe outras pessoas descobrirem seu trabalho.</p></article>
+        </div>
+      </section>
+
+      <section class="community-banner">
+        <div class="banner-mark" aria-hidden="true">✳</div>
+        <div><p class="eyebrow">A COMUNIDADE CRESCE COM VOCÊ</p><h2>Tem algo pra mostrar?</h2><p>Publique uma criação e ajude a biblioteca a ganhar vida.</p></div>
+        <button class="button button-lime" id="bannerUploadButton" type="button">Enviar criação <span aria-hidden="true">↗</span></button>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <a class="brand brand-footer" href="/" aria-label="Mod Commons, início">
+        <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
+        <span>mod<span class="brand-light">commons</span></span>
+      </a>
+      <p>Feito para quem joga e cria.</p>
+      <span class="footer-meta">MOD COMMONS / COMMUNITY BUILD</span>
+    </footer>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <div class="modal-backdrop" id="authModal" aria-hidden="true">
+      <section class="modal-card auth-card" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+        <button class="modal-close" type="button" data-close="authModal" aria-label="Fechar">×</button>
+        <p class="eyebrow">BEM-VINDO À COMUNIDADE</p>
+        <h2 id="authTitle">Entre pra <em>jogar.</em></h2>
+        <p class="modal-intro" id="authSubtitle">Acesse sua conta para enviar e acompanhar suas criações.</p>
+        <div class="auth-tabs" role="tablist" aria-label="Acesso à conta">
+          <button type="button" class="auth-tab is-active" role="tab" aria-selected="true" data-auth-mode="login">Entrar</button>
+          <button type="button" class="auth-tab" role="tab" aria-selected="false" data-auth-mode="register">Criar conta</button>
+        </div>
+        <form id="authForm">
+          <label class="form-field register-only" for="usernameInput">Nome de usuário</label>
+          <input class="form-input register-only" id="usernameInput" name="username" type="text" minlength="3" maxlength="20" autocomplete="username" placeholder="ex.: player_01" pattern="[A-Za-z0-9_]{3,20}">
+          <label class="form-field" for="emailInput">E-mail</label>
+          <input class="form-input" id="emailInput" name="email" type="email" required maxlength="254" autocomplete="email" placeholder="voce@email.com">
+          <label class="form-field" for="passwordInput">Senha</label>
+          <input class="form-input" id="passwordInput" name="password" type="password" required minlength="10" maxlength="128" autocomplete="current-password" placeholder="Pelo menos 10 caracteres">
+          <p class="form-help register-only">Use pelo menos 10 caracteres. A recuperação por e-mail ainda não está disponível.</p>
+          <button class="button button-lime button-full" id="authSubmit" type="submit">Entrar <span aria-hidden="true">↗</span></button>
+        </form>
+        <div class="auth-divider" id="providerDivider"><span>ou continue com</span></div>
+        <div class="provider-stack" id="providerStack">
+          <div id="googleButton"></div>
+          <button class="provider-button" id="discordButton" type="button" hidden><span class="provider-icon discord-icon" aria-hidden="true">◉</span> Continuar com Discord <span class="provider-arrow" aria-hidden="true">↗</span></button>
+          <button class="provider-button" id="githubButton" type="button" hidden><span class="provider-icon github-icon" aria-hidden="true">⌘</span> Continuar com GitHub <span class="provider-arrow" aria-hidden="true">↗</span></button>
+        </div>
+        <p class="form-message" id="authMessage" role="status"></p>
+        <p class="legal-note">Ao continuar, use apenas criações suas ou que você tem autorização para compartilhar.</p>
+      </section>
+    </div>
+
+    <div class="modal-backdrop" id="uploadModal" aria-hidden="true">
+      <section class="modal-card upload-card" role="dialog" aria-modal="true" aria-labelledby="uploadTitle">
+        <button class="modal-close" type="button" data-close="uploadModal" aria-label="Fechar">×</button>
+        <p class="eyebrow">COMPARTILHE SUA CRIAÇÃO</p>
+        <h2 id="uploadTitle">Publique algo <em>seu.</em></h2>
+        <p class="modal-intro">O arquivo ficará disponível para download público depois do envio.</p>
+        <form id="uploadForm">
+          <div class="form-row">
+            <div><label class="form-field" for="uploadTitleInput">Nome</label><input class="form-input" id="uploadTitleInput" name="title" required minlength="3" maxlength="80" placeholder="Nome da criação"></div>
+            <div><label class="form-field" for="uploadKind">Tipo</label><select class="form-input" id="uploadKind" name="kind" required><option value="mod">Mod</option><option value="game">Jogo</option></select></div>
+          </div>
+          <div class="form-row">
+            <div><label class="form-field" for="uploadCategory">Categoria</label><input class="form-input" id="uploadCategory" name="category" required maxlength="48" placeholder="ex.: aventura, mapa"></div>
+            <div><label class="form-field" for="uploadVersion">Versão</label><input class="form-input" id="uploadVersion" name="version" required maxlength="24" placeholder="ex.: 1.0.0"></div>
+          </div>
+          <label class="form-field" for="uploadDescription">Descrição</label>
+          <textarea class="form-input form-textarea" id="uploadDescription" name="description" required maxlength="800" rows="4" placeholder="O que as pessoas vão encontrar neste arquivo?"></textarea>
+          <label class="file-drop" for="uploadFile">
+            <span class="file-drop-icon" aria-hidden="true">⇧</span>
+            <span class="file-drop-main" id="fileDropMain">Escolha um arquivo ou solte aqui</span>
+            <span class="file-drop-help">ZIP, 7Z, RAR, MCPACK, MCADDON, PAK, PCK, MOD ou JAR · até 150 MB</span>
+            <input id="uploadFile" name="file" type="file" accept=".zip,.7z,.rar,.mcpack,.mcaddon,.pak,.pck,.mod,.jar" required>
+          </label>
+          <label class="check-field"><input id="rightsConfirmed" type="checkbox" required><span>Tenho direito de compartilhar este arquivo e entendo que o envio ficará público.</span></label>
+          <p class="upload-safety">Arquivos enviados por membros não são verificados automaticamente. Baixe somente arquivos de fontes em que confia.</p>
+          <button class="button button-lime button-full" id="uploadSubmit" type="submit">Publicar arquivo <span aria-hidden="true">↗</span></button>
+          <p class="form-message" id="uploadMessage" role="status"></p>
+        </form>
+      </section>
+    </div>
+
+    <script src="/app.js" defer></script>
+  </body>
+</html>
+
