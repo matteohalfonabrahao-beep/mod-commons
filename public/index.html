@@ -31,7 +31,7 @@
     <main>
       <section class="hero" aria-labelledby="heroTitle">
         <div class="hero-copy">
-          <p class="eyebrow"><span class="live-dot"></span> FEITO PELA COMUNIDADE</p>
+          <p class="eyebrow"><span class="live-dot"></span> MOD BROWSER / FEITO PELA COMUNIDADE</p>
           <h1 id="heroTitle">Seu próximo<br><em>jeito de jogar.</em></h1>
           <p class="hero-description">Mods, mapas e jogos feitos por quem joga. Encontre algo novo ou compartilhe sua criação com a comunidade.</p>
           <div class="hero-actions">
@@ -75,6 +75,14 @@
             <button class="filter-button" type="button" data-filter="mod">Mods</button>
             <button class="filter-button" type="button" data-filter="game">Jogos</button>
           </div>
+          <label class="sort-label" for="topicFilter">Tópico</label>
+          <select class="sort-select" id="topicFilter" aria-label="Filtrar por tópico">
+            <option value="all">Todos</option>
+          </select>
+          <label class="sort-label" for="gameFilter">Jogo</label>
+          <select class="sort-select" id="gameFilter" aria-label="Filtrar por jogo">
+            <option value="all">Todos</option>
+          </select>
           <label class="sort-label" for="sortSelect">Ordenar</label>
           <select class="sort-select" id="sortSelect" aria-label="Ordenar arquivos">
             <option value="newest">Recentes</option>
@@ -166,6 +174,10 @@
           <div class="form-row">
             <div><label class="form-field" for="uploadCategory">Categoria</label><input class="form-input" id="uploadCategory" name="category" required maxlength="48" placeholder="ex.: aventura, mapa"></div>
             <div><label class="form-field" for="uploadVersion">Versão</label><input class="form-input" id="uploadVersion" name="version" required maxlength="24" placeholder="ex.: 1.0.0"></div>
+          </div>
+          <div class="form-row">
+            <div><label class="form-field" for="uploadGameTitle">Jogo compatível</label><input class="form-input" id="uploadGameTitle" name="gameTitle" maxlength="80" placeholder="ex.: Bloons TD 6"></div>
+            <div><label class="form-field" for="uploadGameVersion">Versão do jogo</label><input class="form-input" id="uploadGameVersion" name="gameVersion" maxlength="32" placeholder="ex.: v50+"></div>
           </div>
           <label class="form-field" for="uploadDescription">Descrição</label>
           <textarea class="form-input form-textarea" id="uploadDescription" name="description" required maxlength="800" rows="4" placeholder="O que as pessoas vão encontrar neste arquivo?"></textarea>
